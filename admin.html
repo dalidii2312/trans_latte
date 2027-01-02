@@ -51,9 +51,60 @@
     </section>
 
     <section id="secBooks" hidden>
-      <h1>Управление книгами</h1>
-      <p class="muted" style="margin-top: 4px;">Раздел управления книгами и каталогом в разработке.</p>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <div>
+          <h1>Управление книгами</h1>
+          <p class="muted" style="margin-top: 4px;">Гибридная таблица: фиксированные поля + гибкие свойства из `data` (новые ключи автоматически создают колонки).</p>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button class="btn btn--active" id="addBookBtn" type="button">+ Добавить книгу</button>
+          <button class="btn" id="refreshBooksBtn" type="button">🔄 Обновить</button>
+        </div>
+      </div>
+      <p class="status" id="bookStatus" aria-live="polite">Загрузка книг…</p>
+      <div style="overflow-x: auto; max-height: 70vh;">
+        <table class="admintable" id="booksTable" hidden>
+          <thead id="booksHead"></thead>
+          <tbody id="booksBody"></tbody>
+        </table>
+      </div>
     </section>
+
+    <!-- Модальное окно редактора книги -->
+    <dialog id="bookModal" class="modal">
+      <button class="modal__close btn btn--ghost" id="bookModalClose" type="button" aria-label="Закрыть">✕</button>
+      <h2>Редактирование книги</h2>
+      <form id="bookForm" style="display: grid; gap: 12px; margin-top: 16px;">
+        <input type="hidden" id="editBookId">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <label>Название <input type="text" id="editTitle" required></label>
+          <label>Автор <input type="text" id="editAuthor" required></label>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;">
+          <label>Год <input type="number" id="editYear"></label>
+          <label>Категория <input type="text" id="editCategory"></label>
+          <label>Рейтинг <input type="number" step="0.1" id="editRating" value="0.0"></label>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <label>Ссылка на файл (file_url) <input type="text" id="editFileUrl"></label>
+          <label>Обложка (cover_url) <input type="text" id="editCoverUrl"></label>
+        </div>
+        
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+            <strong>Гибкие свойства (JSON `data`)</strong>
+            <button class="btn btn--ghost" id="addDataPropBtn" type="button" style="padding: 2px 8px; font-size: .8rem;">+ Свойство</button>
+          </div>
+          <div id="dataPropsContainer" style="display: grid; gap: 8px; max-height: 150px; overflow-y: auto; padding: 4px;"></div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px;">
+          <button class="btn" id="bookModalCancel" type="button">Отмена</button>
+          <button class="btn btn--active" type="submit">Сохранить книгу</button>
+        </div>
+      </form>
+    </dialog>
+
 
     <section id="secSettings" hidden>
       <h1>Настройки системы</h1>
