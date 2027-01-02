@@ -325,13 +325,21 @@ els.modalBody.addEventListener("click", (e) => {
   }
 });
 
-function renderAuthBox() {
+async function renderAuthBox() {
   const session = Auth.session();
   $("authEmail").hidden = !session;
   $("authEmail").textContent = session?.user?.email || "";
   $("logoutBtn").hidden = !session;
   $("loginLink").hidden = !!session;
   $("loginLink").href = Auth.loginUrl(location.pathname.split("/").pop() + location.search);
+  const adminLink = $("adminLink");
+  if (adminLink) {
+    adminLink.hidden = true;
+    if (session) {
+      const admin = await Profile.isAdmin();
+      adminLink.hidden = !admin;
+    }
+  }
 }
 $("logoutBtn").addEventListener("click", async () => { await Auth.signOut(); renderAuthBox(); });
 renderAuthBox();
